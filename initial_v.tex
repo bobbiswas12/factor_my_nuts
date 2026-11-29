@@ -1,0 +1,464 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsymb,booktabs,graphicx,float,natbib,hyperref,setspace,xcolor}
+\setstretch{1.05}
+\setlength{\parskip}{0.35em}
+\title{%
+  \textbf{Elements of Algebraic Structures}\\
+    \Large Algebra Group Project \\
+    \vspace{1cm}
+    \large \textbf{Grroups based on Public key Cryptography} \\[1cm]
+    \vspace{0.5cm}
+    \includegraphics[scale=0.25]{assets/logo.png}}}
+
+\author{
+\begin{tabular}{ccc}
+\textbf{Kushagra} &
+\textbf{Tanmay} \\[6pt]
+BS25 &
+BS2555
+\end{tabular}
+\\[12pt]
+\\
+\textbf{B.STAT -- II}
+}
+\date{Nov-30, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Abstract/introduction/motivation/philosophy/blah-blah-blah}
+
+Imagine a scenario where A wants to send B a message that their common enemy, C, can't get to know. In such a situation, either both A and B would have to communicate in a language that C isn't well versed in or use a protocol that can ensure no leakage of the message even if C gets a hold of the message from A. There are a number of ways to reinfore the latter and in this age, especially in the age of computations and algorithms, where everything could be automated from scratch, using a simple cipher doesn't cut it as it is vulnerable to a relatively easier brute force approach that can be implement on the most run down machines in this planet. Therefore we turn our focus to a different sort of cryptography where in order to exchange messages, A and B must also exchange another vital piece of information called as keys, hence the name, public key cryptography.
+
+We are mainly interested in the applications of Groups and other Abstract elements of algebra to public key cryptography. The central idea lies around the fact that there exists some mathematical operations that are easy to perform in one direction but computationally difficult to reverse without additional information. In other words, computing the secret should be easy for the B but prohibitively difficult for C. Public Key Cryptography, in the contemporary sense, is mostly about exploiting such functions.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]
+    {assets/convo-excalidraw.png}
+    \caption{An illustration of public-key cryptography.}
+    \label{fig:crypto-intro}
+\end{figure}
+
+\subsection{Public Key Cryptography}
+
+
+
+\section{theoretical background and prereqs}
+
+Thoughout this paper, you might come across some unfamiliar terms and definitions, they are defined and stated in this section.
+
+\subsection{${(\mathbb{Z}/n\mathbb{Z})^*$}}
+
+
+$(\mathbb{Z}/n\mathbb{Z})^*$, also called The unit group modulo $n$, consists of all the residue classes that have a multiplicative inverse modulo n. Mathematically,
+\\
+\[
+(\mathbb{Z}/n\mathbb{Z})^* = \{[a] \in (\mathbb{Z}/n\mathbb{Z})^* : \gcd(a,n) = 1\}
+\]
+\\
+and under the binary operation, multiplication modulo n, these elements form a group, the unit group modulo n.
+\\
+The order of the group, when n is finite (which would be the case throughout this paper) is basically the number of numbers less than n and co-prime to it, is given by the Euler's Totient Function.
+\[
+\phi(n) = n \prod_{p | n} (1 - \frac{1}{p})
+\]
+
+\subsection{$\phi(nm)$ for coprime m,n}
+\[
+\phi(nm) = nm\prod_{p | n}\prod_{q|m} (1 - \frac{1}{p})(1 - \frac{1}{q})
+\]
+
+\[
+n\prod_{p|n} (1 - \frac{1}{p}) \times m\prod_{q|m} (1 - \frac{1}{q}) = \phi(n)\phi(m)
+\]
+
+\noindent
+\subsection{Extended Euclidean Algorithm}
+
+The Extended Euclidean Algorithm (EEA) is an extension of the Euclidean Algorithm used to find the greatest common divisor (GCD) of two integers $a$ and $b$, along with integers $x$ and $y$ satisfying Bézout's Identity:
+
+\[
+\boxed{ax+by=\gcd(a,b)}
+\]
+\\
+Algorithm:
+\\
+Let $a,b$ be positive integers with $a>b$. Apply the Euclidean Algorithm by repeatedly dividing:
+\\
+\[
+\begin{aligned}
+a &= bq_1+r_1,\\
+b &= r_1q_2+r_2,\\
+r_1 &= r_2q_3+r_3,\\
+&\ \vdots\\
+r_{n-2} &= r_{n-1}q_n+r_n,\\
+r_{n-1} &= r_nq_{n+1}+0.
+\end{aligned}
+\]
+\\
+The last non-zero remainder is the gcd:
+\\
+\[
+\boxed{\gcd(a,b)=r_n}
+\]
+\\
+Next, use back-substitution to express each remainder in terms of the original integers $a$ and $b$. Eventually, we get:
+\\
+\[
+\boxed{ax+by=r_n=\gcd(a,b)}
+\]
+\\
+where $x,y\in\mathbb Z$ are the required coefficients.\\
+Finding Modular Inverses:\\
+If $\gcd(a,m)=1$, Bézout's Identity gives:
+\\
+\[
+ax+my=1.
+\]
+\\
+Taking both sides modulo $m$:
+\\
+\[
+ax\equiv1\pmod m.
+\]
+\\
+Therefore, the multiplicative inverse of $a$ modulo $m$ is:
+\\
+\[
+\boxed{a^{-1}\equiv x\pmod m}
+\]
+\\
+Thus, the Extended Euclidean Algorithm is particularly useful for finding modular inverses, solving linear congruences, and implementing the Chinese Remainder Theorem.
+
+\section{pk-cryptography}
+
+\subsection{Setup and Algorithm}
+
+%% Consider a user, A.
+%% \begin{itemize}
+%% \item A chooses 2 distinct large primes $p$ and $q$ and sets $ n = pq $
+%% \item Computes $\phi(n) = (p-1)(q-1) = n - p - q + 1 $
+%% \item The user then chooses $e \ni e \in (1,\phi(n))$ and $\gcd(e,\phi(n)) = 1$. \footnote{Note that this is equivalent to choosing $e \in (\mathbb{Z}/\phi(n)\mathbb{Z})^{*}$ }
+%% \item A computes $d \equiv e^{-1} \pmod (\phi(n)).
+
+%% The Public enciphering key, which has to be made public by A, is $K_{E,A} = (n,e)$ and the private deciphering key, that under no circumstances, be made public is $K_{D,A} = (n,d)$  and the enciphering transformation is a map $f : \mathbb{Z}/n\mathbb{Z} \rightarrow \mathbb{Z}/n\mathbb{Z}$ given by $f(P) = P^{e} \pmod n$ and the deciphering transformation is the inverse map $f^-1 : \mathbb{Z}/n\mathbb{Z} \rightarrow \mathbb{Z}/n\mathbb{Z}$ given by $f^-1(C) = C^{d} \pmod n$. (we will maybe include a short proof of the inverseness)
+%% \end{itemize}
+
+
+\section{The RSA Cryptosystem}
+
+\subsection{Protocol Setup and Key Generation}
+
+Consider a user $A$. The key (public and private) can be generated through the following procedure.
+
+\begin{enumerate}
+\item \textbf{Prime Selection:} User $A$ chooses two distinct large prime numbers $p$ and $q$ and computes
+\[
+  n = pq.
+\]
+
+\item \textbf{Computing Euler's Totient:} User $A$ computes
+  \[
+  \phi(n) = (p-1)(q-1) = n-p-q+1.
+  \]
+
+\item \textbf{Public Exponent:} User $A$ chooses an integer $e$ satisfying
+  \[
+  1 < e < \phi(n), \qquad \gcd(e,\phi(n))=1.
+  \]
+This condition ensures that $e$ has a multiplicative inverse modulo $\phi(n)$.\footnote{Equivalently, $e$ is chosen from the group of units $(\mathbb{Z}/\phi(n)\mathbb{Z})^*$.}
+
+\item \textbf{Private Exponent:} User $A$ computes $d \equiv e^{-1} \pmod (\phi(n)$, the multiplicative inverse of $e$ modulo $\phi(n)$,
+  \[
+  ed \equiv 1 \pmod{\phi(n)}.
+  \]
+
+\end{enumerate}
+
+The \textbf{public enciphering key}, which is made available to everyone, is
+\[
+    K_{E,A}=(n,e),
+\]
+whereas the \textbf{private deciphering key}, which, under no circumstances be made public by $A$, is
+\[
+    K_{D,A}=(n,d).
+\]
+
+The enciphering transformation is defined as the map
+\[
+    f_e:\mathbb{Z}/n\mathbb{Z}
+    \longrightarrow \mathbb{Z}/n\mathbb{Z}
+\]
+given by
+\[
+    f_e(P)=P^e \pmod n.
+\]
+
+Similarly, the deciphering transformation is defined as
+\[
+    f_d:\mathbb{Z}/n\mathbb{Z}
+    \longrightarrow \mathbb{Z}/n\mathbb{Z}
+\]
+given by
+\[
+    f_d(C)=C^d \pmod n.
+\]
+
+\subsection{How does it work?}
+
+Suppose A wishes to share a message with B without having to worry about other people checking their secret message in between. For this, say A has a message (un-encrypted) $P \in \mathbb{Z}/n\mathbb{Z}$, his public key $K_{E,A} = (n,e)$ which B also has access to and his private key $K_{D,A} = (n,d)$ which only A has access to.
+
+\item A first encrypts the message P using the encryption map $f_e$ and obtains
+  \[
+  C = f_e(P) \pmod n  = C = P^e \pmod n
+  \]
+
+\item B recieves the encrypted message C and decrypts it using $f_d$ getting:
+  \[
+  f_d(C) = C^d = P^{ed} = P \pmod n
+  \]
+
+Now suppose in all of this, there's an unwanted individual, say S, who wishes to know the message tries infiltrating this secure channel and obtains the ciphered text, C. Even after obtaining the ciphered text, S wouln't be able to recover P from C given $K_{E,A}$, as we shall show in the following section proving the security of this communication medium.
+  
+\subsection{Security: Factoring Versus the RSA Assumption}
+
+The security of RSA is closely related to the difficulty of certain number-theoretic problems. Two particularly important problems are the Integer Factorization Problem and the RSA Problem.
+
+\paragraph{The Integer Factorization Problem (IFP).}
+
+Given an RSA modulus
+\[
+    n=pq,
+\]
+where $p$ and $q$ are distinct large primes, the Integer Factorization Problem consists of recovering the prime factors $p$ and $q$ from the knowledge of $n$ alone.
+
+No classical polynomial-time algorithm is currently known for factoring appropriately generated RSA moduli.
+
+\paragraph{The RSA Problem (RSAP).}
+
+Given a public key $(n,e)$ and a ciphertext $C$, the RSA Problem consists of finding a plaintext $P$ satisfying
+\[
+    P^e\equiv C\pmod n.
+\]
+
+In other words, the problem is to compute an $e$-th root modulo $n$, without knowing the private exponent $d$ or the factorization of $n$.
+Although factoring an RSA modulus is sufficient to solve the RSA Problem, whether solving the RSA Problem is necessarily as hard as factoring remains an open question (can elaborate more on this in the time complexity portion i guess).
+
+\paragraph{Factoring Implies Solving the RSA Problem.}
+
+Suppose S can factor
+\[
+    n=pq.
+\]
+
+S can then compute
+\[
+    \phi(n)=(p-1)(q-1).
+\]
+
+Since the public exponent satisfies
+\[
+    \gcd(e,\phi(n))=1,
+\]
+S can use the Extended Euclidean Algorithm to compute
+\[
+    d\equiv e^{-1}\pmod{\phi(n)}.
+\]
+
+Once $d$ is known, any ciphertext $C$ can be decrypted by computing
+\[
+    P=C^d\pmod n.
+\]
+
+Therefore,
+\[
+    \boxed{\mathrm{IFP}\Longrightarrow\mathrm{RSAP}.}
+\]
+
+Thus, factoring is sufficient to break RSA.
+
+\paragraph{Recovering the Factors from Knowledge of $\phi(n)$.}
+
+Interestingly, knowledge of $\phi(n)$ is itself sufficient to recover the prime factors of $n$.
+
+Recall that
+\[
+    \phi(n)=n-p-q+1.
+\]
+
+Rearranging, we obtain
+\[
+    p+q=n-\phi(n)+1.
+\]
+
+Since $p$ and $q$ are the roots of the quadratic polynomial
+\[
+    x^2-(p+q)x+pq=0,
+\]
+and $pq=n$, the factors can be recovered as the roots of
+\[
+    \boxed{
+    x^2-\big(n-\phi(n)+1\big)x+n=0.
+    }
+\]
+
+Therefore, knowledge of $\phi(n)$ allows one to recover $p$ and $q$ efficiently using the quadratic formula.
+
+\paragraph{Recovering the Factors from Knowledge of $d$.}
+
+A more interesting result is that knowledge of the private exponent $d$, together with the public values $e$ and $n$, also allows S to factor $n$ probabilistically.
+
+Recall that
+\[
+    ed-1=k\phi(n)
+\]
+for some positive integer $k$.
+
+Since $\phi(n)$ is even, write
+\[
+    ed-1=2^s t,
+\]
+where $t$ is odd.
+
+Choose a random integer $a$ such that
+\[
+    \gcd(a,n)=1.
+\]
+
+Compute
+\[
+    x_0=a^t\pmod n
+\]
+and repeatedly square modulo $n$:
+\[
+    x_{i+1}=x_i^2\pmod n.
+\]
+
+Because $ed-1$ is a multiple of $\phi(n)$, Euler's theorem gives
+\[
+    a^{ed-1}\equiv1\pmod n.
+\]
+
+Thus,
+\[
+    x_s=a^{2^st}\equiv1\pmod n.
+\]
+
+If, during this sequence, we find an element $x_i$ satisfying
+\[
+    x_i^2\equiv1\pmod n,
+\]
+but
+\[
+    x_i\not\equiv\pm1\pmod n,
+\]
+then $x_i$ is a nontrivial square root of unity modulo $n$.
+
+Consequently,
+\[
+    (x_i-1)(x_i+1)\equiv0\pmod n.
+\]
+
+Since $x_i$ is neither $1$ nor $-1$ modulo $n$, the two factors cannot both be divisible by the same prime factor of $n$. Therefore, computing
+\[
+    \boxed{\gcd(x_i-1,n)}
+\]
+reveals a nontrivial factor of $n$.
+
+For an appropriately chosen random $a$, this procedure succeeds with probability bounded below by a positive constant (at least one half for distinct odd prime factors). Repeating the procedure therefore gives an efficient probabilistic factoring algorithm.
+
+Hence, knowledge of the private exponent $d$ is sufficient to factor the RSA modulus.
+
+\paragraph{Why Does the Converse Reduction Remain Open?}
+
+Despite the above results, it is not known whether an algorithm that solves arbitrary RSA inversion instances can always be converted into an efficient algorithm for factoring the modulus.
+
+One way to understand the distinction is through the group-theoretic structure of the corresponding exponentiation maps.
+
+Consider the multiplicative group
+\[
+    G=(\mathbb{Z}/n\mathbb{Z})^*.
+\]
+
+The RSA exponentiation map is
+\[
+    f_e:G\longrightarrow G,
+    \qquad f_e(x)=x^e.
+\]
+
+Because
+\[
+    \gcd(e,\phi(n))=1,
+\]
+the kernel of this homomorphism is trivial:
+\[
+    \ker(f_e)=\{1\}.
+\]
+
+Since $G$ is finite, this implies that $f_e$ is a bijective group automorphism. Every element has exactly one $e$-th root in $G$.
+
+Now compare this with the squaring map used in the Rabin cryptosystem:
+\[
+    f_2:G\longrightarrow G,
+    \qquad f_2(x)=x^2.
+\]
+
+For an RSA modulus consisting of two distinct odd primes, the equation
+\[
+    x^2\equiv1\pmod n
+\]
+has exactly four solutions, by the Chinese Remainder Theorem. Thus, the kernel of the squaring map has order four.
+
+Consequently, every element in its image has exactly four square roots modulo $n$.
+
+This multiplicity creates an opportunity for factorization. Suppose we know a square root $x$ of some quadratic residue $y=x^2\pmod n$, and an oracle provides another square root $z$ of the same residue. If
+\[
+    z\not\equiv\pm x\pmod n,
+\]
+then
+\[
+    (x-z)(x+z)\equiv0\pmod n.
+\]
+
+It follows that
+\[
+    \gcd(x-z,n)
+\]
+reveals a nontrivial factor of $n$.
+
+A randomly selected square root among the four roots has probability one half of being different from both $x$ and $-x$. Thus, a square-root oracle can be used probabilistically to factor the modulus.
+
+The fundamental distinction is therefore that the RSA exponentiation map is a permutation of the group of units, whereas the Rabin squaring map is four-to-one. The latter provides multiple roots that can be exploited to factor the modulus, while the former does not provide this immediate ambiguity.
+
+\paragraph{Theoretical Landscape.}
+
+The precise relationship between factoring and RSA inversion has been investigated extensively.
+
+Boneh and Venkatesan (1998), in their work 
+\textit{Breaking RSA May Not Be Equivalent to Factoring},
+studied the possibility of algebraic and straight-line reductions
+between factoring and breaking low-exponent RSA. Their results
+provide evidence that certain natural forms of reduction cannot
+establish the desired equivalence.
+
+In contrast, Aggarwal and Maurer (2009), in
+\textit{Breaking RSA Generically Is Equivalent to Factoring},
+showed that a generic ring algorithm for solving RSA can be
+converted into an algorithm for factoring the corresponding
+RSA modulus. Their result establishes an equivalence within
+the generic ring model of computation.
+
+These results provide important evidence about the relationship
+between the two problems, but they do not establish an
+unconditional equivalence in the general computational model.
+
+Thus, although factoring an RSA modulus is sufficient to break
+RSA, whether the general RSA Problem is computationally
+equivalent to integer factorization remains open.
+
+  
+
+\end{document}
