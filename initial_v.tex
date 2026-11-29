@@ -316,12 +316,12 @@ Although factoring an RSA modulus is sufficient to solve the RSA Problem, whethe
 
 \paragraph{Factoring Implies Solving the RSA Problem.}
 
-Suppose \(S\) can factor
+Suppose Charlie can factor
 \[
 n=pq.
 \]
 
-\(S\) can then compute
+Charlie can then compute
 \[
 \phi(n)=(p-1)(q-1).
 \]
@@ -330,7 +330,7 @@ Since the public exponent satisfies
 \[
 \gcd(e,\phi(n))=1,
 \]
-\(S\) can use the Extended Euclidean Algorithm to compute
+Charlie can use the Extended Euclidean Algorithm to compute
 \[
 d\equiv e^{-1}\pmod{\phi(n)}.
 \]
@@ -376,7 +376,7 @@ Therefore, knowledge of \(\phi(n)\) allows one to recover \(p\) and \(q\) effici
 
 \paragraph{Recovering the Factors from Knowledge of \(d\).}
 
-A more interesting result is that knowledge of the private exponent \(d\), together with the public values \(e\) and \(n\), also allows \(S\) to factor \(n\) probabilistically.
+A more interesting result is that knowledge of the private exponent \(d\), together with the public values \(e\) and \(n\), also allows Charlie to factor \(n\) probabilistically.
 
 Recall that
 \[
