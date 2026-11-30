@@ -77,13 +77,13 @@ We can describe this idea schematically as:
 \boxed{x \xrightarrow{\text{Efficient computation}} f(x)}
 \]
 \\
-However, reversing this process requires the trapdoor:
+In order to go in the reverse direction, however, requires the trapdoor (which, as we will explore, is something called as a key)
 \\
 \[
 \boxed{f(x) \xrightarrow{\text{Trapdoor}} x}
 \]
 \\
-The three essential properties are:
+Naturally, we'd like the trapdoor functions to have some essential properties - 
 
 \begin{itemize}
   
@@ -98,11 +98,11 @@ For example, the RSA cryptosystem heavily uses trapdoor one-way function as a me
 \subsection{Finite Abelian Groups}
 A group is just a set with well-defined identities and inverses. In cryptographic applications, finite groups are particularly useful because their elements and operations can be represented and computed using finite amounts of data.
 \\
-Many public-key cryptographic constructions make use of finite abelian groups, or groups derived from related algebraic structures. The group operation is designed to be efficient, while the security of the construction depends on the computational difficulty of the problem in question.
+Many public key crytosystems make use of finite abelian groups, or groups derived from related algebraic structures such as elliptical curves. The main advantage in making use of these structures is the characteristic property of computing something that is far easier with a particular piece of information than without it.
 
 \\Some examples include:
 \begin{itemize}
-\item \textbf{Integer factorization:} Given a sufficiently large composite integer $n=pq$, recovering its prime factors $p$ and $q$ can prove to be computationally difficult when the numbers involved are too large. This is the mathematical problem associated with RSA security.
+\item \textbf{Integer factorization:} Given a sufficiently large composite integer $n=pq$, recovering its prime factors $p$ and $q$ can prove to be computationally difficult when the numbers involved are too large. Cryptosystems like RSA deals with this kind of problem.
 
 \item \textbf{Discrete logarithm problem:} Given elements $g$ and $h=g^x$ in a suitable finite cyclic group, determining the exponent $x$ corresponds to the same issue as above.
 
@@ -172,7 +172,7 @@ The last non-zero remainder is the gcd:
 \boxed{\gcd(a,b)=r_n}
 \]
 \\
-Next, use back-substitution to express each remainder in terms of the original integers $a$ and $b$. Eventually, we get:
+Next, use back-substitution to express each remainder in terms of the original integers $a$ and $b$. Repeat this over and over again and we get:
 \\
 \[
 \boxed{ax+by=r_n=\gcd(a,b)}
@@ -692,7 +692,7 @@ The relationship between $E(\mathbb{F}_p)$ and $\langle G \rangle$ is governed d
     \item In standardized curves, the parameters $(p, a, b)$ are selected so that $|E(\mathbb{F}_p)| = q$ is itself prime (cofactor $h = 1$), in which case $\langle G \rangle = E(\mathbb{F}_p)$. In other widely used curves (such as Curve25519), $h$ is a tiny integer ($h = 8$) and all cryptographic operations take place inside the prime-order subgroup $\langle G \rangle \leq E(\mathbb{F}_p)$.
 \end{itemize}
 
-Insisting on a prime order $q$ is not a matter of convenience—it is essential for security. As we examine in Section~\ref{subsec:pohlig-hellman}, choosing a subgroup of composite order exposes the system to the Pohlig--Hellman attack, which uses Sylow subgroups and the Chinese Remainder Theorem to break the discrete logarithm problem into much smaller pieces.
+Insisting on a prime order $q$ is not a matter of convenience-it is essential for security. As we examine in Section~\ref{subsec:pohlig-hellman}, choosing a subgroup of composite order exposes the system to the Pohlig-Hellman attack, which uses Sylow subgroups and the Chinese Remainder Theorem to break the discrete logarithm problem into much smaller pieces.
 
 \subsection{Scalar Multiplication and the ECDLP}
 
@@ -700,21 +700,21 @@ Inside the cyclic subgroup $\langle G \rangle \cong \mathbb{Z}/q\mathbb{Z}$, the
 \[
 kG = \underbrace{G + G + \dots + G}_{k \text{ times}}.
 \]
-Using the binary expansion $k = \sum_{i=0}^{m} b_i 2^i$ ($b_i \in \{0, 1\}$), the double-and-add algorithm computes $kG$ in at most $2 \lfloor \log_2 k \rfloor$ group operations (point doublings and additions)—the additive analogue of repeated squaring in $(\mathbb{Z}/n\mathbb{Z})^\times$.
+Using the binary expansion $k = \sum_{i=0}^{m} b_i 2^i$ ($b_i \in \{0, 1\}$), the double-and-add algorithm computes $kG$ in at most $2 \lfloor \log_2 k \rfloor$ group operations (point doublings and additions)-the additive analogue of repeated squaring in $(\mathbb{Z}/n\mathbb{Z})^\times$.
 
 The inverse problem is the foundation of ECC security:
 \begin{definition}[Elliptic Curve Discrete Logarithm Problem (ECDLP)]
 Given a finite field $\mathbb{F}_p$, an elliptic curve $E(\mathbb{F}_p)$, a base point $G \in E(\mathbb{F}_p)$ of prime order $q$, and a target point $Q \in \langle G \rangle$, find the unique integer $k \in \{0, 1, \dots, q - 1\}$ such that $Q = kG$.
 \end{definition}
 
-\subsection{Why Prime Order Matters: The Pohlig--Hellman Attack}
+\subsection{Why Prime Order Matters: The Pohlig-Hellman Attack}
 \label{subsec:pohlig-hellman}
 
 To see why ECC requires a subgroup of large prime order $q$, suppose instead that we worked in a cyclic subgroup $\langle G \rangle \leq E(\mathbb{F}_p)$ of \emph{composite} order
 \[
 N = p_1^{e_1} p_2^{e_2} \cdots p_r^{e_r},
 \]
-where $p_1, p_2, \dots, p_r$ are distinct primes and $e_i \ge 1$. Given a public target point $Q = kG$, an attacker wants to recover the secret integer $k \in \{0, 1, \dots, N - 1\}$. The Pohlig--Hellman algorithm breaks this single hard problem of size $N$ into $r$ much smaller problems using Sylow's Theorems and the Chinese Remainder Theorem (CRT).
+where $p_1, p_2, \dots, p_r$ are distinct primes and $e_i \ge 1$. Given a public target point $Q = kG$, an attacker wants to recover the secret integer $k \in \{0, 1, \dots, N - 1\}$. The Pohlig-Hellman algorithm breaks this single hard problem of size $N$ into $r$ much smaller problems using Sylow's Theorems and the Chinese Remainder Theorem (CRT).
 
 \begin{enumerate}
     \item \emph{Decomposition into unique Sylow subgroups.}
@@ -755,7 +755,7 @@ where $p_1, p_2, \dots, p_r$ are distinct primes and $e_i \ge 1$. Given a public
     Since the moduli $p_1^{e_1}, p_2^{e_2}, \dots, p_r^{e_r}$ are pairwise coprime, the Chinese Remainder Theorem guarantees that this system has a unique solution $k \in \{0, 1, \dots, N - 1\}$, which the attacker computes efficiently using the Extended Euclidean Algorithm.
 \end{enumerate}
 
-\begin{example}[Pohlig--Hellman Walkthrough for $N = 30$]
+\begin{example}[Pohlig-Hellman Walkthrough for $N = 30$]
 Suppose $\langle G \rangle$ is a cyclic elliptic curve subgroup of composite order $N = 30 = 2 \cdot 3 \cdot 5$, and an attacker intercepts $Q = kG$ (where the hidden secret is $k = 23$). Rather than searching through all $30$ multiples of $G$, the attacker projects into the three unique Sylow subgroups $P_2, P_3, P_5$:
 \begin{itemize}
     \item \emph{Sylow $2$-subgroup $P_2 = \langle 15G \rangle$ ($N_1 = 30/2 = 15$):}
@@ -772,15 +772,15 @@ k \equiv 1(15) + 2(10) + 3(6) = 53 \equiv 23 \pmod{30},
 recovering the secret key after searching groups of orders $2$, $3$, and $5$ instead of order $30$.
 \end{example}
 
-At cryptographic sizes, this reduction is devastating. Whereas a generic collision attack (such as Pollard's Rho) takes $O(\sqrt{N})$ operations in the full group, combining it with Pohlig--Hellman reduces the total workload to roughly
+At cryptographic sizes, this reduction is devastating. Whereas a generic collision attack (such as Pollard's Rho) takes $O(\sqrt{N})$ operations in the full group, combining it with Pohlig-Hellman reduces the total workload to roughly
 \[
 O\!\left(\sum_{i=1}^{r} e_i \sqrt{p_i}\right),
 \]
 which is governed solely by the \emph{largest prime factor} $p_{\max}$ of $N$. For example, if a $256$-bit elliptic curve subgroup had a composite order $N \approx 2^{256}$ whose prime factors were all at most $32$ bits long, the attacker's effort would collapse from $\sqrt{2^{256}} = 2^{128}$ operations (infeasible) to roughly $\sqrt{2^{32}} = 2^{16} = 65{,}536$ operations (solvable in milliseconds on a laptop).
 
-By contrast, when the subgroup order $q$ is a single large prime, Lagrange's Theorem guarantees that the only subgroups of $\langle G \rangle$ are the trivial subgroup $\{\mathcal{O}\}$ and $\langle G \rangle$ itself. There are no smaller proper Sylow subgroups to project into ($p_{\max} = q$), so the Pohlig--Hellman reduction collapses back to the full original problem of size $q$.
+By contrast, when the subgroup order $q$ is a single large prime, Lagrange's Theorem guarantees that the only subgroups of $\langle G \rangle$ are the trivial subgroup $\{\mathcal{O}\}$ and $\langle G \rangle$ itself. There are no smaller proper Sylow subgroups to project into ($p_{\max} = q$), so the Pohlig-Hellman reduction collapses back to the full original problem of size $q$.
 
-\subsection{Elliptic Curve Diffie--Hellman (ECDH) Key Exchange}
+\subsection{Elliptic Curve Diffie-Hellman (ECDH) Key Exchange}
 
 Using the cyclic subgroup $\langle G \rangle \leq E(\mathbb{F}_p)$ of prime order $q$, Alice and Bob can establish a shared secret over an insecure public channel as follows:
 \begin{enumerate}
@@ -792,7 +792,7 @@ Using the cyclic subgroup $\langle G \rangle \leq E(\mathbb{F}_p)$ of prime orde
     S_A = a(bG) = (ab)G = (ba)G = b(aG) = S_B.
     \]
 \end{enumerate}
-An eavesdropper Eve observes $G$, $aG$, and $bG$, but cannot compute $abG$ without solving the Elliptic Curve Diffie--Hellman problem (which is at most as hard as ECDLP, since recovering $a$ or $b$ immediately yields $abG$).
+An eavesdropper Eve observes $G$, $aG$, and $bG$, but cannot compute $abG$ without solving the Elliptic Curve Diffie-Hellman problem (which is at most as hard as ECDLP, since recovering $a$ or $b$ immediately yields $abG$).
 
 \begin{example}[Worked ECDH Walkthrough]
 Consider the elliptic curve $E : y^2 \equiv x^3 + x + 1 \pmod{7}$ with base point $G = (0, 1)$ of prime order $q = 5$ (so the cofactor is $h = 1$ and $\langle G \rangle = E(\mathbb{F}_7) = \{\mathcal{O}, (0,1), (2,5), (2,2), (0,6)\}$).
@@ -818,12 +818,12 @@ Both arrive at the shared secret $S = (0, 1) = 6G = G$ (since $6 \equiv 1 \pmod{
 
 To see why ECC is considered much stronger than RSA per bit of key length, we compare the computational effort required by legitimate users against the effort required by an attacker trying to break the system. Let $L$ denote the bit length of the prime subgroup order $q$, so that $q \approx 2^L$.
 
-For legitimate users (Alice and Bob), computing a public key $aG$ or shared secret $aB$ using the double-and-add algorithm takes at most $2L$ elliptic curve operations. Thus, legitimate operations run in $O(L)$ group operations, which is polynomial in the bit length $L$—just like repeated squaring in RSA—and completes in milliseconds on ordinary hardware.
+For legitimate users (Alice and Bob), computing a public key $aG$ or shared secret $aB$ using the double-and-add algorithm takes at most $2L$ elliptic curve operations. Thus, legitimate operations run in $O(L)$ group operations, which is polynomial in the bit length $L$-just like repeated squaring in RSA-and completes in milliseconds on ordinary hardware.
 
 An attacker who intercepts $G$ and $A = aG$ must solve the ECDLP to recover the secret integer $a$. There are two main classes of classical attacks to consider:
 \begin{itemize}
     \item \emph{Brute-force search:} The attacker can compute $G, 2G, 3G, \dots$ one by one until reaching $A$. In the worst case this takes $q \approx 2^L$ group operations (and $q/2 \approx 2^{L-1}$ on average), giving a purely exponential running time of $O(2^L)$.
-    \item \emph{Best known classical attacks (Baby-Step Giant-Step and Pollard's Rho):} In RSA, attackers do not rely on trial division because the General Number Field Sieve (GNFS) exploits the integer structure of $\mathbb{Z}/n\mathbb{Z}$ to factor $n$ in sub-exponential time, $L_n\bigl[\frac{1}{3}, (\frac{64}{9})^{1/3}\bigr]$. For a properly chosen elliptic curve group $\langle G \rangle$, however, there is no known way to factor points into smaller ``prime points,'' so sub-exponential factoring-style shortcuts do not apply. The best known general classical algorithms—such as Shanks's Baby-Step Giant-Step algorithm and Pollard's Rho algorithm—treat $\langle G \rangle$ as a black-box group and search for collisions in the group. These achieve a square-root speedup over brute force, requiring roughly
+    \item \emph{Best known classical attacks (Baby-Step Giant-Step and Pollard's Rho):} In RSA, attackers do not rely on trial division because the General Number Field Sieve (GNFS) exploits the integer structure of $\mathbb{Z}/n\mathbb{Z}$ to factor $n$ in sub-exponential time, $L_n\bigl[\frac{1}{3}, (\frac{64}{9})^{1/3}\bigr]$. For a properly chosen elliptic curve group $\langle G \rangle$, however, there is no known way to factor points into smaller ``prime points,'' so sub-exponential factoring-style shortcuts do not apply. The best known general classical algorithms-such as Shanks's Baby-Step Giant-Step algorithm and Pollard's Rho algorithm-treat $\langle G \rangle$ as a black-box group and search for collisions in the group. These achieve a square-root speedup over brute force, requiring roughly
     \[
     O(\sqrt{q}) = O(2^{L/2})
     \]
@@ -867,11 +867,119 @@ This empirical scaling shows why ECC dominates modern cryptography. When we doub
 
 \subsection{Clean Subgroup Structure}
 
-The subgroup structure of $\langle G \rangle \cong \mathbb{Z}/q\mathbb{Z}$ is also algebraically simpler and safer than that of $(\mathbb{Z}/n\mathbb{Z})^\times$. In RSA, $\varphi(n) = (p - 1)(q - 1)$ is necessarily composite and divisible by $4$, and $(\mathbb{Z}/n\mathbb{Z})^\times$ is never cyclic for odd primes $p, q$. In ECC, selecting a prime-order subgroup $\langle G \rangle$ ensures that the group has no nontrivial proper subgroups (by Lagrange's Theorem, its only subgroups are $\{\mathcal{O}\}$ and $\langle G \rangle$), preventing any Pohlig--Hellman reduction via Sylow subgroups and CRT as shown in Section~\ref{subsec:pohlig-hellman}.
+The subgroup structure of $\langle G \rangle \cong \mathbb{Z}/q\mathbb{Z}$ is also algebraically simpler and safer than that of $(\mathbb{Z}/n\mathbb{Z})^\times$. In RSA, $\varphi(n) = (p - 1)(q - 1)$ is necessarily composite and divisible by $4$, and $(\mathbb{Z}/n\mathbb{Z})^\times$ is never cyclic for odd primes $p, q$. In ECC, selecting a prime-order subgroup $\langle G \rangle$ ensures that the group has no nontrivial proper subgroups (by Lagrange's Theorem, its only subgroups are $\{\mathcal{O}\}$ and $\langle G \rangle$), preventing any Pohlig-Hellman reduction via Sylow subgroups and CRT as shown in Section~\ref{subsec:pohlig-hellman}.
 
 \begin{remark}[Caveats and Post-Quantum Outlook]
 Two important caveats qualify this comparison. First, not every elliptic curve is secure: special weak curves allow the discrete logarithm problem to be mapped into easier groups where faster attacks exist, so standardized curves explicitly avoid these classes. Second, both RSA and ECC ultimately rely on computational problems inside finite abelian groups, and both are broken in polynomial time on a large-scale quantum computer by Shor's algorithm. This shared vulnerability has motivated the ongoing transition toward post-quantum cryptography, such as schemes based on hard problems in high-dimensional lattices.
 \end{remark}
 
+\section{Practical Deployment: Hybrid Encryption and Key Establishment}
+
+While cryptosystems such as RSA and Diffie-Hellman based on Elliptical curves can be used, in theory, to encipher complete messages, in modern communication systems, public-key cryptography is generally not used to encrypt entire messages directly. Instead, it is primarily used in the transfer/exchange of the symmetric encryption key, which is then used in symmetric encryption.
+
+This approach is known as \textbf{hybrid encryption}. It uses asymmetric cryptosystems to securely transfer encyption keys which is further used to perform symmetric encryption which can easily accomodate large amounts of data without any concen for the computational feasibility of the same.
+
+\subsection{Why Symmetric Encryption is Used for Messages}
+
+Asymmetric encryption methods (Public Key exchange systems) are computationally more expensive than symmetric encryption and often impose restrictions on the size or representation of the plaintext.
+
+For example, RSA encryption operates on integers smaller than the RSA modulus $n$. In practice, secure padding schemes such as RSA-OAEP further restrict the amount of data that can be encrypted in a single operation.
+
+Elliptic-curve cryptography has a different limitation. Its operations are defined on elliptic-curve points, rather than arbitrary messages. Although constructions such as Elliptic Curve ElGamal allow messages to be encrypted by representing them as curve points, encoding arbitrary data in this manner is generally inconvenient.
+
+Therefore, once key exchange has been done, symmetric encryption algorithms such as AES-GCM and ChaCha20-Poly1305 are therefore used for the actual exchange of messages. They are computationally efficient and can process large quantities of data.
+
+\subsection{RSA-Based Key Transport}
+
+Demonstration of a hybrid encryption system involving the use of RSA cryptosystem.
+
+Suppose Alice wishes to communicate securely with Bob.
+
+\begin{enumerate}
+    \item Alice generates a random symmetric key \(K\).
+    \item She encrypts \(K\) using Bob's public RSA key \((n,e)\), employing a secure padding scheme such as RSA-OAEP:
+    \[
+    C=E_{(n,e)}(K).
+    \]
+    \item Alice sends the ciphertext \(C\) to Bob.
+    \item Bob uses his private exponent \(d\) to recover the symmetric key:
+    \[
+    K=D_{(n,d)}(C).
+    \]
+    \item Both parties can now use \(K\) with a symmetric encryption algorithm such as AES-GCM.
+\end{enumerate}
+
+Thus, RSA is used to protect the symmetric key rather than the entire message. This method is called \textbf{key transport}, since one party generates the key and securely transfers it to the other.
+
+\subsection{ECDH-Based Key Agreement}
+
+Demonstration of a hybrid encryption system involving the use of ECDH cryptosystem.
+
+Let \(E(\mathbb{F}_p)\) be an elliptic curve group and let \(G\) be a base point of prime order \(q\).
+
+Alice chooses a private integer \(a\) and publishes
+\[
+A=aG.
+\]
+
+Similarly, Bob chooses a private integer \(b\) and publishes
+\[
+B=bG.
+\]
+
+Alice computes
+\[
+S_A=aB=a(bG)=abG,
+\]
+while Bob computes
+\[
+S_B=bA=b(aG)=abG.
+\]
+
+Consequently,
+\[
+\boxed{S_A=S_B=abG.}
+\]
+
+Both parties obtain the same shared elliptic-curve point without exchanging their private integers or the shared point itself.
+
+A key-derivation function (KDF) is then applied to the shared secret to derive a symmetric encryption key:
+\[
+K=\operatorname{KDF}(S_A).
+\]
+
+The resulting key can be used with AES-GCM or another authenticated symmetric encryption scheme.
+
+Unlike RSA key transport, ECDH is a \textbf{key-agreement protocol}: both parties contribute their own private values to establish the shared secret.
+
+\subsection{Comparison of the Two Approaches}
+
+The fundamental difference between RSA key transport and ECDH key agreement can be summarised as follows:
+
+\begin{center}
+\begin{tabular}{p{3.2cm} p{5cm} p{5cm}}
+\toprule
+\textbf{Aspect} & \textbf{RSA} & \textbf{ECDH} \\
+\midrule
+Purpose & Key transport & Key agreement \\
+Key generation & One party generates the symmetric key & Both parties contribute private values \\
+Secret exchange & An encrypted symmetric key is transmitted & Public curve points are exchanged \\
+Mathematical basis & Modular arithmetic and the RSA problem & Elliptic-curve discrete logarithm problem \\
+Shared secret & Recovered by decrypting the transported key & Independently computed by both parties \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both approaches ultimately allow the parties to obtain a symmetric key, which is then used to encrypt their actual communication.
+
+\subsection{Forward Secrecy and Modern Cryptographic Protocols}
+
+An important advantage of ephemeral Diffie--Hellman key agreement is that it can provide \textbf{forward secrecy}.
+
+In this setting, Alice and Bob generate fresh temporary private values for each communication session. Even if an attacker later obtains a party's long-term private authentication key, previously established session secrets cannot ordinarily be reconstructed from that key alone, provided the temporary secrets have been securely erased.
+
+This property is particularly important in modern communication protocols such as TLS 1.3, which uses ephemeral Diffie--Hellman key agreement rather than RSA key transport. RSA remains useful for digital signatures and authentication, but it is no longer used for key transport in TLS 1.3.
+
+It is also important to authenticate the Diffie--Hellman exchange. Without authentication, an attacker could perform a man-in-the-middle attack by establishing separate shared secrets with Alice and Bob.
 
 \end{document}
