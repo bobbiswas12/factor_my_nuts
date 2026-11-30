@@ -1,8 +1,23 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsymb,booktabs,graphicx,float,natbib,hyperref,setspace,xcolor}
-\setstretch{1.05}
-\setlength{\parskip}{0.35em}
+\usepackage{amsmath,amsymb,booktabs,graphicx,float,natbib,hyperref,setspace,xcolor,libertinus,libertinust1math,titlesec}
+\definecolor{navy}{HTML}{172B4D}
+\definecolor{accentblue}{HTML}{356B8C}
+\definecolor{gold}{HTML}{B58A50}
+\definecolor{lightgray}{HTML}{F3F5F7}
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}
+  {\thesection.}{0.7em}{}
+  [\color{BLACK}\titlerule]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{accentblue}}
+  {\thesubsection}{0.7em}{}
+
+\titlespacing*{\section}{0pt}{2em}{1em}
+\titlespacing*{\subsection}{0pt}{1.5em}{0.6em}
+\setstretch{1.15}
+\setlength{\parskip}{0.5em}
 \title{%
   \textbf{Elements of Algebraic Structures}\\
     \Large Algebra Group Project \\
@@ -26,14 +41,6 @@ BS2555
 
 \begin{document}
 \maketitle
-
-\section{Abstract}
-
-Imagine a scenario where Alice wants to send Bob a message that their common enemy, Charlie, can't get to know. In such a situation, either both Alice and Bob would have to communicate in a language that Charlie isn't well versed in or use a protocol that can ensure no leakage of the message even if Charlie gets a hold of the message from Alice. There are a number of ways to reinfore the latter and in this age, especially in the age of computations and algorithms, where everything could be automated from scratch, using a simple cipher doesn't cut it as it is vulnerable to a relatively easier brute force approach that can be implement on the most run down machines in this planet. Therefore we turn our focus to a different sort of cryptography where in order to exchange messages, Alice and Bob must also exchange another vital piece of information called as keys, hence the name, public key cryptography.
-
-We are mainly interested in the applications of Groups and other Abstract elements of algebra to public key cryptography. The central idea lies around the fact that there exists some mathematical operations that are easy to perform in one direction but computationally difficult to reverse without additional information. In other words, computing the ciphered text should be easy for the Bob but prohibitively difficult for Charlie. Public Key Cryptography, in the contemporary sense, is mostly about exploiting such functions.
-
-
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.75\textwidth]
@@ -41,11 +48,25 @@ We are mainly interested in the applications of Groups and other Abstract elemen
     \caption{A gist of cryptography}
     \label{fig:crypto-intro}
 \end{figure}
+\section{Abstract}
+
+Imagine a scenario where Alice wants to send Bob a message that their common enemy, Charlie, can't get to know. In such a situation, either both Alice and Bob would have to communicate in a language that Charlie isn't well versed in or use a protocol that can ensure no leakage of the message even if Charlie gets a hold of the message from Alice. There are a number of ways to reinfore the latter and in this age, especially in the age of computations and algorithms, where everything could be automated from scratch, using a simple cipher doesn't cut it as it is vulnerable to a relatively easier brute force approach that can be implement on the most run down machines in this planet. Therefore we turn our focus to a different sort of cryptography where in order to exchange messages, Alice and Bob must also exchange another vital piece of information called as keys, hence the name, public key cryptography.
+
+We are mainly interested in the applications of Groups and other Abstract elements of algebra to public key cryptography. The central idea lies around the fact that there exists some mathematical operations that are easy to perform in one direction but computationally difficult to reverse without additional information. In other words, computing the ciphered text should be easy for the Bob but prohibitively difficult for Charlie. Public Key Cryptography, in the contemporary sense, is mostly about exploiting such functions.
 
 \section{Introduction}
 
+Encryption methods and ciphers have been used pretty much all throughout history. Right from Caesar who apparently invented the Caesar cipher, a relatively vulnerable method of encrypting texts using a linear transformation, to the enigma machine created by Germans during World War 2. Formally speaking, a cryptosystem is a set up involving the enciphering (or encryption) of a plain message, the exchange of this encrypted message and finally the deciphering (or decryption) of this encrypted message back to the plain message.
+Schematically,
+\\
+\[
+\boxed{P \xrightarrow{f} C \xrightarrow{f^{-1}} P}
+\]
+\\
+In cryptosystems involving key exchange, along with the cryptic message, there's also a prior exchange of keys that takes place between the participating parties. The key exchange allows the sender to ensure that no one but the intended reciever possess the ability to decipher the message.
+
 \subsection{Trap Door Functions}
-Trap Door Functions are referred to Mathematical operations that are easy to compute in the forward direction but computationally difficult to compute in the backward direction (the inverse basically). They are also referred to as the trapdoor one-way functions (different from one-way functions where both $f$ and $f^-1$ are computationally difficult to compute no matter the amount of information).
+Trap Door Functions are referred to Mathematical operations that are easy to compute in the forward direction but computationally difficult to compute in the backward direction (the inverse basically). They are also referred to as the trapdoor one-way functions (different from one-way functions where both $f$ and $f^{-1}$ are computationally difficult to compute no matter the amount of information).
 \\
 We can describe this idea schematically as:
 \\
@@ -76,14 +97,13 @@ A group is just a set with well-defined identities and inverses. In cryptographi
 \\
 Many public-key cryptographic constructions make use of finite abelian groups, or groups derived from related algebraic structures. The group operation is designed to be efficient, while the security of the construction depends on the computational difficulty of the problem in question.
 
-Some examples include:
-
+\\Some examples include:
 \begin{itemize}
 \item \textbf{Integer factorization:} Given a sufficiently large composite integer $n=pq$, recovering its prime factors $p$ and $q$ can prove to be computationally difficult when the numbers involved are too large. This is the mathematical problem associated with RSA security.
 
 \item \textbf{Discrete logarithm problem:} Given elements $g$ and $h=g^x$ in a suitable finite cyclic group, determining the exponent $x$ corresponds to the same issue as above.
 
-\item \textbf{Computational Diffie–Hellman problem:} Given $g$, $g^a$, and $g^b4$, computing $g^{ab}$ in an appropriately chosen group.
+\item \textbf{Computational Diffie–Hellman problem:} Given $g$, $g^a$, and $g^b$, computing $g^{ab}$ in an appropriately chosen group.
 
 \end{itemize}
 These problems illustrate how algebraic structures can provide the foundation for computational security.
@@ -179,20 +199,20 @@ Thus, the Extended Euclidean Algorithm is particularly useful for finding modula
 
 \section{Computational Complexity Analysis:}
 
-In cryptography, time complexity is especially important because the security of many encryption algorithms relies on certain operations being computationally feasible for legitimate users (Alice in our case) but impractical for potential attackers (C).
+In cryptography, time complexity is especially important because the security of many encryption algorithms relies on certain operations being computationally feasible for legitimate users (Alice in our case) but impractical for potential attackers (Charlie).
 
 The time complexity of an algorithm describes how its running time grows as the size of its input increases. This growth is commonly expressed using Big-O notation, which provides an asymptotic upper bound on an algorithm's running time. Some commonly encountered complexity classes include:
+\begin{itemize}
+\item \textbf{$O(1)$}: Constant time, where the running time does not depend on the input size.
 
-$O(1)$: Constant time, where the running time does not depend on the input size.
+\item $O(\log n)$: Logarithmic time, where the running time grows slowly as the input increases.
 
-$O(\log n)$: Logarithmic time, where the running time grows slowly as the input increases.
+\item $O(n)$: Linear time, where the running time grows proportionally to the input size.
 
-$O(n)$: Linear time, where the running time grows proportionally to the input size.
+\item $O(n^2)$: Quadratic time, where the running time grows proportionally to the square of the input size.
 
-$O(n^2)$: Quadratic time, where the running time grows proportionally to the square of the input size.
-
-$O(2^n)$: Exponential time, where the running time increases extremely rapidly as the input size grows.
-
+\item $O(2^n)$: Exponential time, where the running time increases extremely rapidly as the input size grows.
+\end{itemize}
 To illustrate the significance of time complexity, consider two fictional algorithms operating on an input of size $n=40$. Suppose the first algorithm requires $n^2$ seconds, while the second requires $2^n$ seconds. The first algorithm would complete its computation in only $1,600$ seconds, or approximately 27 minutes. The second, however, would require $2^{40}$ seconds, equivalent to roughly 34,865 years!
 
 \section{The RSA Cryptosystem}
@@ -205,7 +225,7 @@ Say Alice wants to partake in this encryption scheme, the first they would have 
 
 \item \textbf{Prime Selection:} Alice chooses two distinct large prime numbers $p$ and $q$ and computes
 \[
-n=pq.
+n=pq.\footnote{Such an n is referred to as the RSA modulus.}
 \]
 
 \item \textbf{Computing Euler's Totient:} Alice then computes
@@ -229,39 +249,47 @@ ed\equiv 1\pmod{\phi(n)}.
 \]
 
 \end{enumerate}
-
+\\
 The \textbf{public enciphering key}, which is made available to everyone, is
 \[
 K_{E,A}=(n,e),
 \]
+\\
 whereas the \textbf{private deciphering key}, which, under no circumstances, should be made public by Alice, is
+\\
 \[
 K_{D,A}=(n,d).
 \]
-
+\\
 The enciphering transformation is defined as the map
+\\
 \[
 f_e:\mathbb{Z}/n\mathbb{Z}
 \longrightarrow \mathbb{Z}/n\mathbb{Z}
 \]
+\\
 given by
+\\
 \[
 f_e(P)=P^e\pmod n.
 \]
-
+\\
 Similarly, the deciphering transformation is defined as the map
+\\
 \[
 f_d:\mathbb{Z}/n\mathbb{Z}
 \longrightarrow \mathbb{Z}/n\mathbb{Z}
 \]
+\\
 given by
+\\
 \[
 f_d(C)=C^d\pmod n.
 \]
 
 \subsection{How does it work?}
 
-Suppose Bob wishes to share a message with Alice without having to worry about other people (Charlie) checking their secret message in between. For this, say Bob has a message (un-encrypted) \(P\in\mathbb{Z}/n\mathbb{Z}\), the public key of $A$, \(K_{E,A}=(n,e)\), which is also available to Bob, and the private key of Alice, \(K_{D,A}=(n,d)\), which only Alice has access to.
+Suppose Bob wishes to share a message with Alice without having to worry about other people (Charlie) checking their secret message in between. For this, say Bob has a message (un-encrypted) \(P\in\mathbb{Z}/n\mathbb{Z}\), the public key of Alice, \(K_{E,A}=(n,e)\), which is also available to Bob, and the private key of Alice, \(K_{D,A}=(n,d)\), which only Alice has access to.
 
 \begin{enumerate}
 
@@ -301,7 +329,7 @@ n=pq,
 \]
 where \(p\) and \(q\) are distinct large primes, the Integer Factorization Problem consists of recovering the prime factors \(p\) and \(q\) from the knowledge of \(n\) alone.
 
-No classical polynomial-time algorithm is currently known for factoring appropriately generated RSA moduli.
+No classical polynomial-time algorithm is currently known for factoring appropriately generated RSA moduli.\footnote{Appropriately generated here means that the primes $p$,$q$ are chosen via a secure pseudo-random generator and are large enough to not result in a trivial factoring.}
 
 \paragraph{The RSA Problem (RSAP).}
 
@@ -312,7 +340,7 @@ P^e\equiv C\pmod n.
 
 In other words, the problem is to compute an \(e\)-th root modulo \(n\), without knowing the private exponent \(d\) or the factorization of \(n\).
 
-Although factoring an RSA modulus is sufficient to solve the RSA Problem, whether solving the RSA Problem is necessarily as hard as factoring remains an open question. We shall elaborate more on this distinction in the computational complexity section.
+Although factoring an RSA modulus is sufficient to solve the RSA Problem, whether solving the RSA Problem is necessarily as hard as factoring remains an open question.
 
 \paragraph{Factoring Implies Solving the RSA Problem.}
 
@@ -444,39 +472,39 @@ Hence, knowledge of the private exponent \(d\), together with the public values 
 
 The algebraic results above establish that factoring $n$ is sufficient to recover the private key, $d$. However, the practical security of RSA depends on the computational difficulty of carrying out this factorisation.
 
-To examine this, let $L$ denote the bit length of $n$. We wish to see if the factoring algorithm for a particular value of n is worth a pursuit.
+\\To examine this, let $L$ denote the bit length of $n$. We wish to see if the factoring algorithm for a particular value of n is worth a pursuit.
 
-For example, a straightforward method of factoring $n$ is trial division, which tests possible divisors up to $\sqrt n$. Since an $L$-bit integer is approximately $2^L$, this requires testing up to approximately
-
+\\For example, a straightforward method of factoring $n$ is trial division, which tests possible divisors up to $\sqrt n$. Since an $L$-bit integer is approximately $2^L$, this requires testing up to approximately
+\\
 \[
 \sqrt n\approx 2^{L/2}
 \]
-
+\\
 possible divisors. Thus, trial division has exponential running time in the bit length of the modulus.
 
-The best known classical general-purpose algorithm for factoring large integers is the General Number Field Sieve (GNFS), whose asymptotic running time is
-
+\\The best known classical general-purpose algorithm for factoring large integers is the General Number Field Sieve (GNFS), whose asymptotic running time is
+\\
 \[
 L_n\left[\frac13,\left(\frac{64}{9}\right)^{1/3}\right],
 \]
-
+\\
 where
-
+\\
 \[
 L_n[\alpha,c]
 =
 \exp\left((c+o(1))(\ln n)^\alpha
 (\ln\ln n)^{1-\alpha}\right).
 \]
-
+\\
 This is a sub-exponential running time, it grows faster than any polynomial in the bit length of $n$, but slower than an exponential function of that bit length.
 
-To illustrate the scale involved, consider a 2048-bit RSA modulus. Trial division would require testing up to approximately
-
+\\To illustrate the scale involved, consider a 2048-bit RSA modulus. Trial division would require testing up to approximately
+\\
 \[
 2^{1024}\approx 1.8\times10^{308}
 \]
-
+\\
 possible divisors. Even at a hypothetical rate of $10^{12}$ (which is even higher than what AMD Ryzen 9, the highest end consumer CPU at the time, would provide in an unreal setting!)  tests per second, this would take approximately $10^{288}$ years. Although GNFS is considerably more efficient than trial division, factoring a properly generated 2048-bit RSA modulus remains beyond the capabilities of currently known classical factoring methods.
 
 On the other hand, a legitimate recipient already possesses the private exponent $d$ and only needs to compute
@@ -489,5 +517,110 @@ This can be done efficiently using repeated squaring. For an \(L\)-bit exponent,
 
 This, however, doesn't prove that RSA cannot be broken efficiently. No polynomial-time classical algorithm is currently known for factoring appropriately generated RSA moduli, and the equivalence between the RSA Problem and integer factorisation remains unproven. The security of RSA therefore rests on these computational assumptions, together with the use of sufficiently large and properly generated keys.
   
+
+\section{The Diffie-Hellman Key Exchange}
+
+While RSA provides a method of public-key encryption using modular arithmetic and the difficulty of factoring large integers, another important application of algebraic structures in cryptography is the Diffie-Hellman key exchange protocol. Introduced by Whitfield Diffie and Martin Hellman in 1976, this protocol allows two parties to establish a common secret key over a public communication channel, without having to exchange the secret itself.
+
+Unlike RSA, Diffie-Hellman is not an encryption scheme in itself. Rather, it is a key-agreement protocol, whose purpose is to establish a shared secret that can subsequently be used in symmetric-key encryption.
+
+\subsection{Protocol Setup and Key Exchange}
+
+Suppose Alice and Bob wish to establish a common secret key while communicating over a public channel that Charlie can observe.
+
+The protocol proceeds as follows:
+
+\begin{enumerate}
+
+\item \textbf{Public Parameters:}
+
+Alice and Bob publicly agree upon a finite cyclic group $G$ of order $q$ and a generator $g$ of that group. These parameters do not need to be kept secret.
+
+\item \textbf{Private Key Selection:}
+
+Alice independently chooses a random integer
+\[
+a\in\mathbb{Z}/q\mathbb{Z},
+\]
+while Bob chooses another random integer
+\[
+b\in\mathbb{Z}/q\mathbb{Z}.
+\]
+
+These integers constitute their respective private keys and are never transmitted.
+
+\item \textbf{Public Key Generation:}
+
+Alice computes
+\[
+A=g^a,
+\]
+and Bob computes
+\[
+B=g^b.
+\]
+
+They exchange these values over the public channel. Consequently, Charlie can observe both $A$ and $B$, along with the public parameters $G$ and $g$.
+
+\item \textbf{Shared Secret Computation:}
+
+Upon receiving Bob's public value $B$, Alice computes
+
+\[
+K_A=B^a=(g^b)^a=g^{ab}.
+\]
+
+Similarly, Bob receives Alice's public value $A$ and computes
+
+\[
+K_B=A^b=(g^a)^b=g^{ab}.
+\]
+
+\end{enumerate}
+
+Therefore, 
+
+\[
+\boxed{K_A=K_B=g^{ab}.}
+\]
+
+Both parties arrive at exactly the same group element without ever transmitting their private exponents or the resulting shared secret.
+
+\subsection{Security: The Discrete Logarithm Problem}
+
+The security of the Diffie-Hellman protocol is closely associated with the difficulty of solving the Discrete Logarithm Problem in the chosen group.
+
+We can see that Charlie has access to the public information
+
+\[
+G,\quad g,\quad A=g^a,\quad B=g^b.
+\]
+
+To recover the shared secret directly, Charlie would need to compute
+
+\[
+K=g^{ab}.
+\]
+
+This is known as the Computational Diffie-Hellman (CDH) Problem.
+
+More formally, given
+
+\[
+g,\quad g^a,\quad g^b,
+\]
+
+the CDH Problem consists of computing
+
+\[
+\boxed{g^{ab}.}
+\]
+
+Although computing $g^a$ and $g^b$ is efficient, recovering the shared secret from these public values is believed to be computationally difficult in appropriately chosen groups.
+
+It is important to distinguish the CDH Problem from the Discrete Logarithm Problem. Solving the DLP would allow Charlie to recover either private exponent and consequently compute the shared secret. However, the difficulty of the DLP and the difficulty of the CDH Problem and their equivalence is not known in general.
+
+Thus, the security of Diffie-Hellman relies on the hardness of the CDH Problem in the selected group.
+
 
 \end{document}
